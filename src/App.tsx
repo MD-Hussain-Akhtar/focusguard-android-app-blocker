@@ -18,6 +18,10 @@ import {
   ProjectSetupView,
   SecurityArchitectureView
 } from './components/SecurityAndSetupViews';
+import {
+  OfflineIndicator,
+  PWAInstallButton
+} from './components/PWAInstallButton';
 import { FocusGuardPhone } from './simulator/FocusGuardPhone';
 import {
   BiometricChallenge,
@@ -252,14 +256,7 @@ export default function App() {
 
           {/* Zone 3: Single Primary Action */}
           <div className="shrink-0">
-            <button
-              type="button"
-              onClick={() => void downloadAndroidStudioZip()}
-              className="flex h-10 items-center gap-2 rounded-lg bg-[#00F5D4] px-4 text-xs font-bold text-[#041311] transition-opacity hover:opacity-90 whitespace-nowrap shrink-0"
-            >
-              <Download className="h-3.5 w-3.5" />
-              Download Project (.zip)
-            </button>
+            <PWAInstallButton variant="primary" />
           </div>
         </div>
 
@@ -375,6 +372,16 @@ export default function App() {
                       ? `Locked (${formatCountdown(remainingMs)})`
                       : 'Unlocked'}
                   </span>
+                </div>
+                <div className="mt-4 flex flex-wrap items-center gap-3">
+                  <button
+                    type="button"
+                    onClick={() => void downloadAndroidStudioZip()}
+                    className="flex h-10 items-center gap-2 rounded-lg border border-slate-700 bg-slate-800/70 px-4 text-xs font-semibold text-white transition-colors hover:border-[#00F5D4]/50 whitespace-nowrap shrink-0"
+                  >
+                    <Download className="h-3.5 w-3.5 text-[#00F5D4]" />
+                    Download Android Studio (.zip)
+                  </button>
                 </div>
               </div>
 
@@ -638,6 +645,7 @@ export default function App() {
 
         {activeView === 'setup' && <ProjectSetupView />}
       </main>
+      <OfflineIndicator />
     </div>
   );
 }
