@@ -1,0 +1,6 @@
+{
+  "name": "FocusGuard",
+  "description": "Production-ready Android Kotlin and Jetpack Compose app blocker with AccessibilityService interception, Device Admin anti-uninstall protection, Biometric/PIN verification, and interactive device simulator.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
